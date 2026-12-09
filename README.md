@@ -17,19 +17,20 @@ NYPD reports by precinct, Airbnb by neighbourhood. Options: (a) point-in-polygon
 2. Do commercial hosts (multiple listings) concentrate in high-crime-density neighborhoods, and do they price differently than single-listing hosts in the same neighborhood?
 
 **Pipeline configuration (initial)**
-Sources (Postgres / MongoDB) -> extract script -> S3 `raw/` (bronze) -> Spark clean -> Iceberg (silver) -> Spark integrate -> Iceberg curated (gold) -> Glue Catalog -> Athena views. All orchestrated by `docker compose up`.
+Sources (MySQL + MongoDB, browsed in DataGrip) -> extract script -> S3 `raw/` (bronze) -> Spark clean -> Iceberg (silver) -> Spark integrate -> Iceberg curated (gold) -> Glue Catalog -> Athena views. All orchestrated by `docker compose up`.
 
 ## Step 2: Source systems
-- [ ] listings.csv -> Postgres (tabular). Reason: TODO
-- [ ] neighbourhoods.geojson -> MongoDB (nested JSON). Reason: TODO
-- [ ] NYPD crime data -> TODO system and reason
+Tooling: DataGrip is the client for both systems. Both run in docker compose (MySQL on port 3307, MongoDB on 27018) and are bootstrapped on `up`.
+- [ ] listings.csv -> MySQL (flat, tabular, SQL). Reason: TODO
+- [ ] neighbourhoods.geojson -> MongoDB (nested JSON/arrays, document model). Reason: TODO
+- [ ] NYPD crime data -> MySQL (tabular counts by precinct/offense). Reason: TODO
 - [ ] Baseline row/doc counts recorded (table below)
 
 | Dataset | System | Count |
 |---|---|---|
-| listings | | |
-| neighbourhoods | | |
-| nypd_crime | | |
+| listings | MySQL | |
+| neighbourhoods | MongoDB | |
+| nypd_crime | MySQL | |
 
 ## Step 3: Extract and load to Bronze
 - [ ] Repeatable extract script (no transformation)
