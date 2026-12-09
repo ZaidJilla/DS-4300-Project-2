@@ -1,4 +1,4 @@
-data/
+databases/
 .env
 __pycache__/
 *.pyc
