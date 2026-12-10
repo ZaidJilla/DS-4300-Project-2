@@ -288,9 +288,9 @@ def clean_neighbourhoods(spark):
     for (name, borough), parts in grouped.items():
         wkt, area_sqkm, ring_specs, repaired = _measure(parts)
         measured.append((name, borough, wkt, area_sqkm, len(parts), repaired))
-        for polygon_index, ring_index, is_hole, n_vertices in ring_specs:
-            rings.append((name, polygon_index, ring_index, is_hole, n_vertices))
-
+        for polygon_index, ring_index, is_hole, n_vertices, ring_wkt in ring_specs:
+            rings.append((name, polygon_index, ring_index, is_hole,
+                          n_vertices, ring_wkt))
     hoods = spark.createDataFrame(
         measured,
         "neighbourhood string, borough string, geometry_wkt string, "
@@ -305,7 +305,7 @@ def clean_neighbourhoods(spark):
     rings_df = spark.createDataFrame(
         rings,
         "neighbourhood string, polygon_index int, ring_index int, "
-        "is_hole boolean, vertex_count int",
+        "is_hole boolean, vertex_count int, ring_wkt string",    
     ).withColumn("neighbourhood_key", norm_key(F.col("neighbourhood")))
 
     rings_n = write(rings_df, "silver.neighbourhood_rings",
@@ -330,7 +330,7 @@ def _measure(parts):
     one geometry.
     """
     from pyproj import Transformer
-    from shapely.geometry import MultiPolygon, Polygon
+    from shapely.geometry import LineString, MultiPolygon, Polygon
     from shapely.ops import transform, unary_union
     from shapely.validation import make_valid
 
@@ -340,9 +340,12 @@ def _measure(parts):
             shell = [(x, y) for x, y in polygon[0]]
             holes = [[(x, y) for x, y in ring] for ring in polygon[1:]]
             polys.append(Polygon(shell, holes))
-            ring_specs.append((p_i, 0, False, len(shell)))
+            # Each ring is stored as a closed LINESTRING rather than a
+            # LINEARRING. The two describe the same vertices, but LINESTRING is
+            # the form every WKT reader accepts, including Athena's.
+            ring_specs.append((p_i, 0, False, len(shell), LineString(shell).wkt))
             for h_i, hole in enumerate(holes, start=1):
-                ring_specs.append((p_i, h_i, True, len(hole)))
+                ring_specs.append((p_i, h_i, True, len(hole), LineString(hole).wkt))
             p_i += 1
 
     geom = MultiPolygon(polys)
