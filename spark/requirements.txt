@@ -1,0 +1,9 @@
+pyspark==3.5.2
+boto3==1.35.36
+pandas==2.2.3
+pyarrow==17.0.0
+shapely==2.0.6
+pyproj==3.6.1
+PyMySQL==1.1.1
+SQLAlchemy==2.0.36
+pymongo==4.10.1
