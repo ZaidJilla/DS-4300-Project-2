@@ -200,7 +200,7 @@ def clean_complaints(spark):
 
     # The file stores dates as MM/DD/YYYY text.
     dated = deduped.withColumn(
-        "complaint_date", F.to_date(F.col("complaint_date_raw"), "MM/dd/yyyy")
+        "complaint_date", F.to_date(F.col("complaint_date_raw"), "M/d/yyyy")
     ).drop("complaint_date_raw")
 
     unparseable = dated.filter(F.col("complaint_date").isNull()).count()
