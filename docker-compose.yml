@@ -67,9 +67,14 @@ services:
     container_name: p2-pipeline
     build: ./spark
     depends_on:
-      - mysql
-      - mongo
-      - floci
+      mysql:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+      floci:
+        condition: service_healthy
+      floci-init:
+        condition: service_completed_successfully
     volumes:
       - ./:/app
     working_dir: /app
@@ -86,7 +91,10 @@ services:
       AWS_PAGER: ""
       LAKE_BUCKET: ds4300-p2
       PYTHONUNBUFFERED: "1"
-    command: ["sleep", "infinity"]
+    restart: "no"
+    # Runs the whole ELT pipeline, then exits. Rerun it on its own with
+    #   docker compose run --rm pipeline
+    command: ["sh", "spark/init/run_pipeline.sh"]
 
   # ---- TODO: pipeline stages (run in order on `docker compose up`) ----
   # extract:   depends_on mysql + mongo healthy, floci-init completed -> writes raw/<dataset>/<date>/

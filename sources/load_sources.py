@@ -19,8 +19,12 @@ from pymongo import MongoClient
 from sqlalchemy import create_engine
 
 DATA = "databases"
-MYSQL = "mysql+pymysql://root:ds4300@localhost:3307/nycdata"
-MONGO = "mongodb://localhost:27018/"
+# Hosts and ports come from the environment so the same script runs from a
+# laptop (published ports on localhost) and inside the compose network.
+MYSQL = (f"mysql+pymysql://root:ds4300@{os.environ.get('MYSQL_HOST', 'localhost')}"
+         f":{os.environ.get('MYSQL_PORT', '3307')}/nycdata")
+MONGO = (f"mongodb://{os.environ.get('MONGO_HOST', 'localhost')}"
+         f":{os.environ.get('MONGO_PORT', '27018')}/")
 
 
 def main():

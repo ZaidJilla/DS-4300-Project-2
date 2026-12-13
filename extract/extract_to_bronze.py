@@ -21,9 +21,11 @@ from botocore.config import Config
 from pymongo import MongoClient
 from sqlalchemy import create_engine, text
 
-MYSQL = "mysql+pymysql://root:ds4300@localhost:3307/nycdata"
-MONGO = "mongodb://localhost:27018/"
-S3_ENDPOINT = "http://localhost:4566"
+MYSQL = (f"mysql+pymysql://root:ds4300@{os.environ.get('MYSQL_HOST', 'localhost')}"
+         f":{os.environ.get('MYSQL_PORT', '3307')}/nycdata")
+MONGO = (f"mongodb://{os.environ.get('MONGO_HOST', 'localhost')}"
+         f":{os.environ.get('MONGO_PORT', '27018')}/")
+S3_ENDPOINT = os.environ.get("AWS_ENDPOINT_URL", "http://localhost:4566")
 BUCKET = "ds4300-p2"
 
 # The Step 2 baseline, written by sources/load_sources.py. Read rather than

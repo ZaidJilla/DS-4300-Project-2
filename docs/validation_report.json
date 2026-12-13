@@ -1,0 +1,173 @@
+{
+  "generated_utc": "2026-12-13T03:17:00.359662+00:00",
+  "layer_counts": {
+    "listings": {
+      "source": 29918,
+      "bronze": 29918,
+      "silver": 29918,
+      "gold": 29918,
+      "gold_table": "gold.neighbourhood_stats (sum of listing_count)",
+      "explained": "0 duplicate ids removed in silver"
+    },
+    "complaints": {
+      "source": 427038,
+      "bronze": 427038,
+      "silver": 416068,
+      "gold": 416068,
+      "gold_table": "gold.complaints_located",
+      "explained": "silver drops 0 duplicates, 10965 outside 2026, 5 with unusable coordinates; gold keeps every silver row"
+    },
+    "neighbourhoods": {
+      "source": 233,
+      "bronze": 233,
+      "silver": 230,
+      "gold": 230,
+      "gold_table": "gold.neighbourhood_stats",
+      "explained": "3 features share a name with another feature and are merged into one row"
+    }
+  },
+  "checks": [
+    {
+      "check": "source = bronze (all datasets)",
+      "status": "PASS",
+      "detail": "listings=29918/29918, complaints=427038/427038, neighbourhoods=233/233"
+    },
+    {
+      "check": "listings: silver = bronze - duplicates",
+      "status": "PASS",
+      "detail": "29918 - 0 = 29918"
+    },
+    {
+      "check": "complaints: silver = bronze - duplicates - outside 2026 - bad coordinates",
+      "status": "PASS",
+      "detail": "427038 - 0 - 10965 - 5 = 416068"
+    },
+    {
+      "check": "neighbourhoods: silver = features - unusable - merged",
+      "status": "PASS",
+      "detail": "233 - 0 - 3 = 230"
+    },
+    {
+      "check": "gold keeps every listing",
+      "status": "PASS",
+      "detail": "neighbourhood_stats sums to 29918, silver has 29918"
+    },
+    {
+      "check": "gold.host_type_by_neighbourhood keeps every listing",
+      "status": "PASS",
+      "detail": "29918 listings across host-type groups"
+    },
+    {
+      "check": "gold keeps every complaint",
+      "status": "PASS",
+      "detail": "416068 of 416068"
+    },
+    {
+      "check": "complaints counted in neighbourhood_stats = complaints matched to a polygon",
+      "status": "PASS",
+      "detail": "410708 = 410708 = 410708"
+    },
+    {
+      "check": "silver.listings (id): not null",
+      "status": "PASS",
+      "detail": "0 null of 29918 rows"
+    },
+    {
+      "check": "silver.listings (id): unique",
+      "status": "PASS",
+      "detail": "29918 distinct of 29918 rows"
+    },
+    {
+      "check": "silver.complaints (complaint_id): not null",
+      "status": "PASS",
+      "detail": "0 null of 416068 rows"
+    },
+    {
+      "check": "silver.complaints (complaint_id): unique",
+      "status": "PASS",
+      "detail": "416068 distinct of 416068 rows"
+    },
+    {
+      "check": "silver.neighbourhoods (neighbourhood_key): not null",
+      "status": "PASS",
+      "detail": "0 null of 230 rows"
+    },
+    {
+      "check": "silver.neighbourhoods (neighbourhood_key): unique",
+      "status": "PASS",
+      "detail": "230 distinct of 230 rows"
+    },
+    {
+      "check": "silver.neighbourhood_rings (neighbourhood_key, polygon_index, ring_index): not null",
+      "status": "PASS",
+      "detail": "0 null of 233 rows"
+    },
+    {
+      "check": "silver.neighbourhood_rings (neighbourhood_key, polygon_index, ring_index): unique",
+      "status": "PASS",
+      "detail": "233 distinct of 233 rows"
+    },
+    {
+      "check": "gold.neighbourhood_stats (neighbourhood_key): not null",
+      "status": "PASS",
+      "detail": "0 null of 230 rows"
+    },
+    {
+      "check": "gold.neighbourhood_stats (neighbourhood_key): unique",
+      "status": "PASS",
+      "detail": "230 distinct of 230 rows"
+    },
+    {
+      "check": "gold.host_type_by_neighbourhood (neighbourhood_key, host_type): not null",
+      "status": "PASS",
+      "detail": "0 null of 548 rows"
+    },
+    {
+      "check": "gold.host_type_by_neighbourhood (neighbourhood_key, host_type): unique",
+      "status": "PASS",
+      "detail": "548 distinct of 548 rows"
+    },
+    {
+      "check": "gold.complaints_located (complaint_id): not null",
+      "status": "PASS",
+      "detail": "0 null of 416068 rows"
+    },
+    {
+      "check": "gold.complaints_located (complaint_id): unique",
+      "status": "PASS",
+      "detail": "416068 distinct of 416068 rows"
+    },
+    {
+      "check": "silver.listings.neighbourhood_key: not null (listing join key)",
+      "status": "PASS",
+      "detail": "0 null"
+    },
+    {
+      "check": "complaints_located.neighbourhood_key null only where no polygon matched",
+      "status": "PASS",
+      "detail": "5360 null keys = 5360 unmatched complaints (expected, not a fault)"
+    },
+    {
+      "check": "every located complaint points at a real neighbourhood",
+      "status": "PASS",
+      "detail": "0 orphans"
+    },
+    {
+      "check": "every listing points at a real neighbourhood",
+      "status": "PASS",
+      "detail": "0 orphans"
+    },
+    {
+      "check": "every ring belongs to a real neighbourhood",
+      "status": "PASS",
+      "detail": "0 orphans"
+    },
+    {
+      "check": "every host-type group belongs to a real neighbourhood",
+      "status": "PASS",
+      "detail": "0 orphans"
+    }
+  ],
+  "passed": 28,
+  "failed": 0
+}
