@@ -43,6 +43,7 @@ services:
       AWS_DEFAULT_REGION: us-east-1
     volumes:
       - floci_data:/app/data   # TODO: confirm persistence path in Floci docs
+      - /var/run/docker.sock:/var/run/docker.sock
 
   # Creates the bucket once Floci is up (uses AWS CLI against the local endpoint)
   floci-init:
