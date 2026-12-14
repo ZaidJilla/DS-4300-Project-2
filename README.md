@@ -46,14 +46,17 @@ files in `databases/` before running:
 |---|---|
 | `listings.csv` | Inside Airbnb, New York City, listings summary: https://insideairbnb.com/get-the-data/ |
 | `neighbourhoods.geojson` | Inside Airbnb, New York City, same page |
-| `NYPD_Complaint*.csv` | NYC Open Data, "NYPD Complaint Data Current (Year To Date)". Our copy is `NYPD_Complaint_Data_Current_(Year_To_Date)_20261130(in).csv` |
+| `NYPD_Complaint*.csv` | NYC Open Data, "NYPD Complaint Data Current (Year To Date)". Our copy is `NYPD_Complaint_Data_Current_(Year_To_Date)_20261130.csv` |
 
 The pipeline stops with a clear message if a file is missing. The expected counts for our
 snapshot are in `sources/baseline_counts.json`; a different snapshot has different counts
 but the pipeline checks itself against whatever it loaded.
 
-## DATA LINK:
-## (https://drive.google.com/drive/folders 1iW9n0fUb0ZRKFg6IMab3qSWBylFtcKvX?usp=sharing)
+## Data link
+
+Shared data folder (open to course staff): https://drive.google.com/drive/folders/1iW9n0fUb0ZRKFg6IMab3qSWBylFtcKvX?usp=sharing
+
+Download the three files from it and put them in `databases/`.
 
 ## Step 1: Plan
 
