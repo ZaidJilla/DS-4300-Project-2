@@ -52,7 +52,8 @@ The pipeline stops with a clear message if a file is missing. The expected count
 snapshot are in `sources/baseline_counts.json`; a different snapshot has different counts
 but the pipeline checks itself against whatever it loaded.
 
-TODO (Jack): add the Inside Airbnb scrape date and a link to where staff can download our exact copies.
+## DATA LINK:
+## (https://drive.google.com/drive/folders 1iW9n0fUb0ZRKFg6IMab3qSWBylFtcKvX?usp=sharing)
 
 ## Step 1: Plan
 
