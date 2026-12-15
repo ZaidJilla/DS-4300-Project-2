@@ -23,8 +23,9 @@ docker compose up --build
 
 `docker compose up` starts MySQL, MongoDB and Floci (a local AWS emulator for S3, Glue
 and Athena), then the `pipeline` container runs every step in order and exits. Watch it
-with `docker logs -f p2-pipeline`; it ends with `[pipeline] DONE`. A full run takes a few
-minutes. Rerun just the pipeline with `docker compose run --rm pipeline`.
+with `docker logs -f p2-pipeline`; it ends with `[pipeline] DONE`. From a clean start
+(`docker compose down -v`) with the images already built, a full run took about 2.5 minutes
+(151 s) on a laptop. The first run also builds the Spark image, which takes longer. Rerun just the pipeline with `docker compose run --rm pipeline`.
 
 Requires Docker Desktop. Floci needs the Docker socket (mounted in `docker-compose.yml`)
 because it runs Athena's DuckDB engine as a sidecar container.
@@ -236,7 +237,3 @@ validation/               Step 6: validate.py, trace_records.py
 athena/                   Step 7: the six queries and create_views.py
 docs/                     validation_report.json, hand_trace.md
 ```
-
-## Deliverables
-- [ ] Zip of the repo to Gradescope (no raw data in the zip; staff get it from the link above)
-- [ ] Slide deck PDF
